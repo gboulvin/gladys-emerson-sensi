@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Emerson Sensi",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Thermostats Sensi",
+    "fr": "Intégration Emerson Sensi pour Gladys Assistant.",
+    "de": "Emerson Sensi-Integration für Gladys Assistant.",
+    "es": "Integración de Emerson Sensi para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-emerson-sensi:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-emerson-sensi/main/cover.png",
+  "categories": ["climate"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
