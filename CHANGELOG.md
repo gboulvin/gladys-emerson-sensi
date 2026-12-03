@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Emerson Sensi integration, created from the Gladys JavaScript template.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, demo scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-emerson-sensi/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-emerson-sensi/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-emerson-sensi/releases/tag/v1.1.0
