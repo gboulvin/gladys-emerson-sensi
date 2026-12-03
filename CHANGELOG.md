@@ -13,5 +13,13 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Emerson Sensi integration, created from the Gladys JavaScript template.
+- Sensi thermostats through the Sensi cloud (refresh token + real-time Socket.IO channel): temperature, humidity and a writable target temperature.
+- Scene triggers `mode_changed` and `thermostat_offline`, scene actions `set_mode`, `set_fan_mode` and `set_setpoint`, and the `thermostats` dashboard widget.
+- Descriptions, texts and documentation in English, French, German and Spanish, and a cover image.
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather provider, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-emerson-sensi/commits/main
