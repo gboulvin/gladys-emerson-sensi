@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3a5b"/>
+      <stop offset="1" stop-color="#0f6fa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="205" r="118" fill="#f4f8fb"/>
+  <circle cx="400" cy="205" r="98" fill="none" stroke="#0f6fa8" stroke-width="10"/>
+  <path d="M322 205 A78 78 0 0 1 478 205" fill="none" stroke="#e8662d" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+  <text x="400" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="#0b3a5b" text-anchor="middle">72°</text>
+  <text x="400" y="262" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#0f6fa8" text-anchor="middle">HEAT</text>
+  <text x="400" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="700" fill="#ffffff" text-anchor="middle">Emerson Sensi</text>
+  <text x="400" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#cfe6f5" text-anchor="middle">Gladys Assistant</text>
+</svg>

@@ -3,147 +3,225 @@
   "type": "device",
   "name": "Emerson Sensi",
   "description": {
-    "en": "Thermostats Sensi",
-    "fr": "Intégration Emerson Sensi pour Gladys Assistant.",
-    "de": "Emerson Sensi-Integration für Gladys Assistant.",
-    "es": "Integración de Emerson Sensi para Gladys Assistant."
+    "en": "Control your Emerson Sensi thermostats from Gladys",
+    "fr": "Pilotez vos thermostats Emerson Sensi depuis Gladys",
+    "de": "Steuern Sie Ihre Emerson-Sensi-Thermostate mit Gladys",
+    "es": "Controle sus termostatos Emerson Sensi desde Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-emerson-sensi:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-emerson-sensi/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in at manager.sensicomfort.com, open the browser developer tools (Network tab) and copy the refresh_token from the response of the \"token\" request. See the documentation.",
+        "fr": "Connectez-vous sur manager.sensicomfort.com, ouvrez les outils développeur (onglet Réseau) et copiez le refresh_token de la réponse de la requête « token ». Voir la documentation.",
+        "de": "Melden Sie sich bei manager.sensicomfort.com an, öffnen Sie die Entwicklertools (Netzwerk) und kopieren Sie das refresh_token aus der Antwort der „token“-Anfrage. Siehe Dokumentation.",
+        "es": "Inicie sesión en manager.sensicomfort.com, abra las herramientas de desarrollo (pestaña Red) y copie el refresh_token de la respuesta de la petición «token». Vea la documentación."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://manager.sensicomfort.com",
+          "label": {
+            "en": "Sensi web manager",
+            "fr": "Gestionnaire web Sensi",
+            "de": "Sensi Web-Manager",
+            "es": "Gestor web de Sensi"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Refresh token",
+        "de": "Refresh-Token",
+        "es": "Refresh token"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Token of your Sensi session, used to sign in without your password.",
+        "fr": "Jeton de votre session Sensi, utilisé pour se connecter sans votre mot de passe.",
+        "de": "Token Ihrer Sensi-Sitzung, zur Anmeldung ohne Ihr Passwort.",
+        "es": "Token de su sesión Sensi, usado para conectarse sin su contraseña."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Client secret",
+        "de": "Client-Secret",
+        "es": "Client secret"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Secret of the Sensi web client, found in the same \"token\" request (client_secret).",
+        "fr": "Secret du client web Sensi, présent dans la même requête « token » (client_secret).",
+        "de": "Secret des Sensi-Webclients, in derselben „token“-Anfrage (client_secret).",
+        "es": "Secreto del cliente web de Sensi, en la misma petición «token» (client_secret)."
       },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "required": true
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "mode_changed",
+      "label": {
+        "en": "Mode changed",
+        "fr": "Mode modifié",
+        "de": "Modus geändert",
+        "es": "Modo cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A thermostat switched to another operating mode.",
+        "fr": "Un thermostat est passé dans un autre mode de fonctionnement.",
+        "de": "Ein Thermostat wechselte in einen anderen Betriebsmodus.",
+        "es": "Un termostato cambió a otro modo de funcionamiento."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "heat",
+              "label": {
+                "en": "Heat",
+                "fr": "Chauffage",
+                "de": "Heizen",
+                "es": "Calefacción"
+              }
+            },
+            {
+              "value": "cool",
+              "label": {
+                "en": "Cool",
+                "fr": "Climatisation",
+                "de": "Kühlen",
+                "es": "Refrigeración"
+              }
+            },
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto",
+                "fr": "Auto",
+                "de": "Auto",
+                "es": "Automático"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
         }
       ]
+    },
+    {
+      "key": "thermostat_offline",
+      "label": {
+        "en": "Thermostat offline",
+        "fr": "Thermostat hors ligne",
+        "de": "Thermostat offline",
+        "es": "Termostato sin conexión"
+      },
+      "description": {
+        "en": "A thermostat lost its connection to the Sensi cloud.",
+        "fr": "Un thermostat a perdu sa connexion au cloud Sensi.",
+        "de": "Ein Thermostat hat die Verbindung zur Sensi-Cloud verloren.",
+        "es": "Un termostato perdió su conexión con la nube de Sensi."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        }
+      ],
+      "variables": []
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_mode",
+      "label": {
+        "en": "Set the thermostat mode",
+        "fr": "Changer le mode du thermostat",
+        "de": "Thermostat-Modus setzen",
+        "es": "Cambiar el modo del termostato"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Switch a Sensi thermostat to off, heat, cool or auto.",
+        "fr": "Passe un thermostat Sensi en arrêt, chauffage, climatisation ou auto.",
+        "de": "Schaltet ein Sensi-Thermostat auf Aus, Heizen, Kühlen oder Auto.",
+        "es": "Cambia un termostato Sensi a apagado, calefacción, frío o auto."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +229,253 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
           "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "heat",
+              "label": {
+                "en": "Heat",
+                "fr": "Chauffage",
+                "de": "Heizen",
+                "es": "Calefacción"
+              }
+            },
+            {
+              "value": "cool",
+              "label": {
+                "en": "Cool",
+                "fr": "Climatisation",
+                "de": "Kühlen",
+                "es": "Refrigeración"
+              }
+            },
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto",
+                "fr": "Auto",
+                "de": "Auto",
+                "es": "Automático"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode applied",
+            "fr": "Mode appliqué",
+            "de": "Angewendeter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_fan_mode",
+      "label": {
+        "en": "Set the fan mode",
+        "fr": "Changer le mode du ventilateur",
+        "de": "Lüftermodus setzen",
+        "es": "Cambiar el modo del ventilador"
+      },
+      "description": {
+        "en": "Set the fan of a Sensi thermostat to auto or on.",
+        "fr": "Règle le ventilateur d’un thermostat Sensi sur auto ou marche.",
+        "de": "Stellt den Lüfter eines Sensi-Thermostats auf Auto oder An.",
+        "es": "Ajusta el ventilador de un termostato Sensi en auto o encendido."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
+          "required": true
+        },
+        {
+          "key": "fan_mode",
+          "type": "select",
+          "label": {
+            "en": "Fan",
+            "fr": "Ventilateur",
+            "de": "Lüfter",
+            "es": "Ventilador"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto",
+                "fr": "Auto",
+                "de": "Auto",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Marche",
+                "de": "An",
+                "es": "Encendido"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "fan_mode",
+          "type": "string",
+          "label": {
+            "en": "Fan mode applied",
+            "fr": "Mode appliqué",
+            "de": "Angewendeter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_setpoint",
+      "label": {
+        "en": "Set a temperature setpoint",
+        "fr": "Régler une consigne",
+        "de": "Solltemperatur setzen",
+        "es": "Fijar una temperatura objetivo"
+      },
+      "description": {
+        "en": "Set the heat or cool setpoint, in the unit the thermostat displays.",
+        "fr": "Règle la consigne de chauffage ou de clim, dans l’unité du thermostat.",
+        "de": "Setzt die Heiz- oder Kühl-Solltemperatur in der Einheit des Thermostats.",
+        "es": "Fija la consigna de calor o frío, en la unidad del termostato."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "heat",
+              "label": {
+                "en": "Heat",
+                "fr": "Chauffage",
+                "de": "Heizen",
+                "es": "Calefacción"
+              }
+            },
+            {
+              "value": "cool",
+              "label": {
+                "en": "Cool",
+                "fr": "Climatisation",
+                "de": "Kühlen",
+                "es": "Refrigeración"
+              }
+            }
+          ]
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          },
+          "required": true,
+          "min": 4,
+          "max": 95
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Setpoint applied",
+            "fr": "Consigne appliquée",
+            "de": "Angewendeter Sollwert",
+            "es": "Consigna aplicada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "thermostats",
+      "label": {
+        "en": "Thermostats",
+        "fr": "Thermostats",
+        "de": "Thermostate",
+        "es": "Termostatos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature, humidity, mode and connection of your Sensi thermostats.",
+        "fr": "Température, humidité, mode et connexion de vos thermostats Sensi.",
+        "de": "Temperatur, Luftfeuchtigkeit, Modus und Verbindung Ihrer Sensi-Thermostate.",
+        "es": "Temperatura, humedad, modo y conexión de sus termostatos Sensi."
+      },
+      "icon": "thermometer"
     }
   ]
 }
