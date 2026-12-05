@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihre Emerson-Sensi-Thermostate mit Gladys",
     "es": "Controle sus termostatos Emerson Sensi desde Gladys"
   },
-  "version": "1.2.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-emerson-sensi:1.2.0",
+  "version": "1.3.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-emerson-sensi:1.3.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-emerson-sensi/main/cover.png",
   "categories": ["climate"],
